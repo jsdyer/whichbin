@@ -1,229 +1,58 @@
-# CoolCode browser tool template
+# Which Bin?
 
-A starting point for independent tools at `coolcode.ca/<repo>/`: a working local-text
-example, responsive UI, Python standard-library build, Node tests, PR checks and Pages
-publication. No npm install is needed.
-
-## Using the example
+[Sort a Toronto waste list](https://coolcode.ca/whichbin/) in a browser. Paste a list, look up an item to add, or read printed words from a photo. Answer questions about materials and food residue. Copy or print the groups once you have checked the matches. Toronto households using City garbage and organics services and Circular Materials recycling are the reference.
 
 <!-- coolcode:guide -->
-The page opens with four city names and three cleaned lines. Edit the repeated Halifax entry to see the result change, or replace the example with your own list.
+Try Pizza night and choose Clean lid + greasy base to see one box split between recycling and organics. If you use a private collector or are unsure, switch the collection setting to flag the items to confirm with your building.
 <!-- /coolcode:guide -->
 
-For a real tool, replace this paragraph with one or two plain-text sentences
-about an example, a limit or how to interpret the results. Keep the source,
-coverage, refresh behaviour and a worked example in this README as appropriate.
-When updating a tool, revise any details its behaviour has changed and keep the
-homepage's shorter data-source sentence in `tool.json` accurate.
-The hub imports the marked note into the catalogue README.
+## Coverage and interpretation
 
-## One-time template setup
+- [Coffee cup](https://coolcode.ca/whichbin/coffee-cup/) separates an ordinary disposable cup, detached plastic lid, dry sleeve, paper napkin and leftovers. A cup marked compostable takes a different route. [Pizza box](https://coolcode.ca/whichbin/pizza-box/) asks how much is greasy.
+- [Batteries and electronics](https://coolcode.ca/whichbin/batteries-and-electronics/) keeps drop-offs separate. [Depot Finder](https://coolcode.ca/depotfinder/?example=toronto-electronics#overlap) opens the Toronto comparison for both services. Confirm hours, accepted items, handling and fees with the provider before travelling.
+- Each occurrence counts as one entry unless you choose to split it. A question still awaiting a choice is separate from the number of listed pieces. Uncertain results stay marked for confirmation. This guide does not predict collection dates, building participation or depot availability. Current provider directions take priority.
+- Type one item per line or separate items with commas or semicolons. The list accepts up to 5,000 characters. Search includes some French, Chinese and Spanish synonyms. Answers and the optional photo reader use English. Review all photo text, including any warning or material labels, before sorting.
 
-Enable **Settings → General → Template repository** here. This repository does not
-need Pages enabled: its workflow builds/tests but intentionally skips deployment.
-New copies also skip deployment until `scripts/init.py` sets the tool ID to match
-their repository name. This lets you create the repo before configuring Pages.
+## Data and licence
 
-## Start a new tool
+The checked-in snapshot was collected on **2026-12-21**. The date describes our review and retrieval. There is no scheduled refresh.
 
-1. Select **Use this template → Create a new repository**, choose owner `jsdyer`,
-   a unique lowercase name such as `my-tool`, and public visibility.
-2. Clone the new repository. Use Python 3.12+ and Node 24+.
-3. Set the identity, using a slug that matches the repository name:
+The [Toronto open Waste Wizard lookup table](https://open.toronto.ca/dataset/waste-wizard-lookup-table/) dated 2023-11-27 supplies 2,206 item names and IDs. Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/). We excluded the older table’s disposal advice. [Recycling changed in January 2026](https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/changes-to-recycling-program/).
 
-```sh
-python3 scripts/init.py my-tool --title "My Tool" --description "Describe what this tool does." --theme clay
-```
+The separate [City Waste Wizard feed](https://www.toronto.ca/data/swms/wastewizard/data.json) supplies group matches. The importer normalizes case and whitespace and requires one exact keyword group. The [downloadable snapshot](https://coolcode.ca/whichbin/catalogue.json) records the source URLs, SHA-256 checksums and five fields per item. These are the City ID, item name, matching group ID, stream code and whether its group is eligible for straightforward guidance. It contains 1,545 unambiguous group matches, including 479 in those simpler groups. For example, A0870 is an ordinary paper coffee cup in a recycling group. Group matches count links to source data, including groups whose full conditions still need checking.
 
-Choose a starting palette that suits the subject and varies the look of neighbouring tools.
-`clay` uses warm terracotta, `orchid` uses lavender, `cobalt` pairs blue with gold,
-and `lagoon` pairs deep teal with coral. Clay, orchid and the original `forest` adapt to
-dark mode. Cobalt and lagoon stay dark. Omitting `--theme` preserves the current choice.
-You can also edit `data-theme` directly on the HTML element. Replace the example layout
-and customize the palette in `web/style.css`. Check populated results, labels, focus and
-print output. Give each chart a text equivalent and distinguish series beyond colour.
+Reviewed names, material choices and caveats in `web/rules.mjs` take precedence. The itemAliases table connects specific synonyms to a City ID only when the captured group has the expected stream. Search suggestions are selectable and cannot silently route a partial match. Ambiguous matches and conditional groups direct people to [Waste Wizard](https://www.toronto.ca/services-payments/recycling-organics-garbage/waste-wizard/). Household hazardous waste and electronics have their own instructions. Coffee pods require confirmation because the broad feed category and compostable product guidance differ.
 
-Review the category, tags and icon in `tool.json`. `access: "browser"` tells the main
-catalogue that the tool works immediately without installation. `--owner` supports a different
-GitHub owner, but only projects owned by `jsdyer` inherit the CoolCode domain.
+Review [Circular Materials Toronto](https://www.circularmaterials.ca/resident-communities/toronto/) for recycling and the City's [Green Bin](https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/what-goes-in-my-green-bin/), [garbage](https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/what-goes-in-my-garbage-bin/), [hazardous waste](https://www.toronto.ca/services-payments/recycling-organics-garbage/household-hazardous-waste/) and [electronics](https://www.toronto.ca/services-payments/recycling-organics-garbage/electronic-waste/) pages before updating rules. This is an independent guide.
 
-4. Replace the example in `web/` and its tests. Open the real tool at a phone width. Can a
-   first-time visitor tell what is shown and try the main action? On a map, put the
-   selected place, meaning of the markers and observation date beside the map. On a
-   calculator, a labelled editable example can show the inputs and their result together.
-   If the tool needs the visitor’s own file or a live lookup, identify the input and what
-   they will get before asking for it. Update the privacy explanation, source attribution
-   and README for the finished tool. Keep the commitments link near the introduction on
-   the main page and each common-use page. Publish source and date details beside
-   data-backed results. Label external lookups and explain which inputs they send.
-5. Test and preview:
+## Privacy and local text recognition
 
-```sh
-node --test tests/*.test.mjs
-python3 -m unittest discover -s tests -v
-python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
-```
+Lists, searches, choices and photos are processed in memory. The app does not upload them, add them to links or save them in browser storage. Clear all resets the items and photo reader. Copy and Print send the output to your device’s clipboard or print dialog. The shared CoolCode counter records aggregate opens by public tool ID. Opening a reference visits its linked website. The Depot Finder handoff passes only a fixed public example.
 
-Open `http://localhost:8000/`. The example trims lines, skips blanks and removes exact
-duplicates, preserving first-seen order and capitalization. It processes the text in tab memory. Update that explanation if your app behaves differently.
-
-CI also tests the browser flow and mobile layout at a project subpath. Replace the
-sample assertions in `tests/browser_smoke.py` when implementing your own UI. To run
-that check locally (optional for ordinary preview):
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r tests/browser-requirements.txt
-python3 -m playwright install --with-deps chromium
-python3 tests/browser_smoke.py
-```
-
-Playwright is a test-only dependency; the app and its static build do not use it.
+Read a label accepts JPEG, PNG or WebP up to 24 MB. Selecting Read selected text loads about 6 MB of bundled English OCR resources on first use. It reads text and leaves the material decision to the user. See [Tesseract.js credits and reproduction steps](web/cc-lens/NOTICE.txt). Verify the bundled files with `(cd web/cc-lens && sha256sum -c checksums.txt)`.
 
 ## Expand or customize
 
-Every implemented tool should replace this section with its actual configuration
-path and a working example. A small `config.json` can hold default entities,
-query presets, source choices and request limits. Those defaults should be useful
-starting points, while visitors can enter other valid inputs whenever the source
-supports them. Keep provider limits explicit and separate from the starter list.
+1. Edit `web/rules.mjs` for terms, citations, questions, bundles and example lists. A rule has a short code, name, stream, preparation note, pipe-separated aliases and an optional second source key. Questions reference rule or bundle codes. Add a reviewed term and a regression in `tests/model.test.mjs`. For an indexable example include a slug, preset key, title, description and short answer in `web/examples.json`. Keep the homepage example text in `scripts/pages.py` aligned.
+2. For a new capture, inspect the publisher's current resources. If the terms edition changed, update `TERMS`, its edition label in `scripts/catalogue.py` and the date shown in `web/index.html`. Review `KINDS` and `SIMPLE` against every relevant group and its full conditions. Write a candidate outside the repository, replacing the date with the actual retrieval date.
 
-Derive counts, filters and item validation from the current data. Do not require
-exactly the initial number of items. Add a test that expands the configuration,
-and keep historical captures readable when their coverage differs from today's
-watchlist. Display the selected capture date accurately.
+   ```sh
+   python3 scripts/catalogue.py --retrieved 2026-12-21 --out /tmp/whichbin-candidate.json
+   ```
 
-Document which changes need only a normal code push and which also need a data
-refresh. Include the refresh command or exact GitHub workflow and input, followed
-by the publication step. A successful code build need not mean a new collection
-has been fetched. The starter itself has no external collection or refresh.
+   To reprocess saved raw files, append `--terms /path/to/terms.json --routes /path/to/feed.json`. Compare input hashes, IDs, match counts and streams with `web/catalogue.json`. Check exceptional items manually. Leave the working snapshot in place on any failed download, unexpected category, missing ID or unexplained change. Preserve old captures in Git history.
+3. After review, copy the candidate into `web/catalogue.json`, set `reviewed` in `web/rules.mjs` to the same ISO date and update source notes, tests and any affected examples. The browser checks the review date before displaying results. Run the commands below from the repository root. The build uses Python's standard library and works offline. Only browser test setup downloads dependencies.
 
-## Navigation on public pages
+   ```sh
+   node --test tests/*.test.mjs
+   python3 -m unittest discover -s tests -v
+   python3 scripts/build.py
+   python3 -m pip install -r tests/browser-requirements.txt
+   python3 -m playwright install chromium
+   python3 tests/browser_smoke.py
+   python3 -m http.server --directory dist 8000
+   ```
 
-Every public page that can be opened directly should show the current tool
-home link and the CoolCode search box. This includes results, records, maps,
-guides and source notes. Keep ordinary HTML links usable without JavaScript.
-
-Run all page generators before `finish_navigation(stage)`. For initialized
-CoolCode projects this adds the finder alone where neither shared bundle
-already supplies it. It leaves visit counting unchanged. Redirects and HTML
-fragments are skipped. Mark isolated inputs, embed-only documents and
-standalone exports with `data-no-coolcode-layout` on the body and leave out
-shared scripts there. Shared navigation hides in frames and print. Verify
-one nested URL on the published site, including keyboard use and mobile width.
-
-## Publish and register
-
-When the actual tool is ready, in the **new tool repository** set **Settings → Pages → Build and deployment →
-Source → GitHub Actions**. Push to `main`, or manually run **Browser tool · Check and
-publish** after enabling Pages. If the initial deployment ran before Pages was enabled,
-enable it and rerun. PRs only check/build and provide a downloadable preview artifact.
-
-Keep `{{VISIT_COUNTER}}` in the page head and `{{ISSUE_LINK}}` in the footer when replacing the starter UI. The build enables these for initialized CoolCode repositories. The shared counter records aggregate opens on coolcode.ca by public tool ID. Toolbox inputs and URL parameters are excluded. The issue link opens a reporting form with the tool already selected.
-
-Keep app-owned asset paths and module imports relative. Check `https://coolcode.ca/my-tool/`.
-Do not add a CNAME or set `coolcode.ca` as this project's custom domain; the account
-site supplies it. Only successful `main` builds deploy.
-
-After verifying the app, copy the reviewed object from `tool.json` into `data/tools.json`
-in [the main site](https://github.com/jsdyer/jsdyer.github.io). Each tool still builds
-independently. The hub generates the visitor Worker ID list, watchdog targets and sitemap; deploy and verify the affected services before considering the release complete. Update the hub record when listing metadata changes; the hub is the
-authority for discovery. Every change must follow the [mandatory lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). App-only changes may leave integrations unchanged, but this must be checked; documentation, source fields, schedules and registration changes also require the hub update.
-
-The main site separates **Use in your browser** from **Install yourself**. An app
-that asks for a file is still a browser tool. Standalone Linux packages should start
-in their own repositories with their own build/release workflow, rather than copying
-this browser-only scaffold. Their hub record uses `access: "install"`, links to an
-installation guide, and includes `requirements`.
-
-## Files
-
-| Path | Purpose |
-| --- | --- |
-| `tool.json` | Page metadata and a ready-to-copy catalogue record |
-| `web/` | HTML, responsive CSS, DOM interactions and separate model logic |
-| `scripts/build.py` | Escape metadata and build `web/` into `dist/` |
-| `scripts/init.py` | Set a new project's identity |
-| `scripts/add_schedule_guard.py` | Add an opt-in guard for explicitly selected scheduled collectors |
-| `tests/` | Application and builder tests |
-| `.github/workflows/pages.yml` | Check PRs and publish successful main builds |
-| `AGENTS.md` | Instructions for future coding work |
-
-Namespace optional storage as `coolcode:<tool-id>:<key>`; CoolCode paths share a
-browser origin. Don't save pasted text/uploads by default. Document external APIs
-and send only the information needed for the selected action. Never embed secrets.
-
-Scheduled refresh is opt-in. Validate source data before deploying, display its date,
-and preserve the last good deployment on failure. Public-repository schedules can
-stop after 60 days without repository activity.
-
-When adding a collector with `on.schedule`, also keep `workflow_dispatch` available
-for the independent Linux server scheduler. Generate a separate schedule guard,
-listing every scheduled collector in the repository:
-
-```sh
-python3 scripts/add_schedule_guard.py --repository jsdyer/my-tool .github/workflows/pages.yml
-```
-
-Replace the repository and workflow paths with the real values. Review the generated
-allowlist, commit `.github/workflows/schedule-guard.yml`, and verify its first push
-run. Re-run the command with the complete list when adding, renaming or removing a
-collector. The guard runs weekly, independently of collector failures, and calls
-GitHub's enable-workflow API for those paths and itself. It restores workflows
-disabled for inactivity and preserves manually disabled workflows. It does not
-fetch data, create dummy commits or change source/check timestamps.
-
-This is an interim mitigation: GitHub does not document active-workflow renewal as
-a permanent exemption, and scheduled runs can be delayed or dropped. Register the
-collector and its freshness expectations in the independent server scheduler too.
-Document its real data check, collection and publication steps in the tool README.
-The starter has no scheduled collector and therefore ships no recurring guard job.
-
-Templates don't propagate future edits automatically. Adopt fixes explicitly and
-consider a versioned reusable workflow once several tools confirm the shared process.
-Choose and add the intended software license before distributing a new project.
-
-## Search metadata
-
-Initialize the page title with a concise task phrase, while keeping the creative
-app name in `--title`:
-
-```sh
-python3 scripts/init.py line-cleaner --title "Line Cleaner" --description "Trim lines and remove exact duplicates in your browser." --search-title "Trim Lines & Remove Duplicates"
-```
-
-The build adds static `WebApplication` JSON-LD, a free CAD offer and social metadata.
-For initialized jsdyer tools it also adds the canonical CoolCode URL. Forks and the
-uninitialized template do not claim a CoolCode canonical. Review the application
-category in `scripts/build.py` when adapting the tool; the starter is a utility.
-Do not invent ratings or reviews. Search markup does not guarantee a rich result.
-
-For a saved public dataset, pass Dataset objects to `add_search_metadata` from the
-app builder, with actual source attribution, licence, coverage and download URLs.
-Derive counts and dates from the same snapshot used by the app and show those details
-on the page. Keep source edition, retrieval and page-build time distinct. Omit an
-unknown source modification date instead of setting it to the current build time.
-Read the hub's `docs/search-discovery.md` for the release checklist.
-
-## Publish a preconfigured common-use page
-
-Choose a task that works on arrival. Give it its own HTML title, heading, short description, and a starting result a visitor can change. The starter can build reviewed pages from a repository-level `common-pages/` directory. The optional example under `examples/` cleans a duplicate city list and shows the original and cleaned values in its first HTML response.
-
-To preview the example with the starter application:
-
-```sh
-cp -r examples/common-pages common-pages
-python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
-```
-
-Open `http://localhost:8000/remove-duplicate-cities/` and edit the list. New tools can use their own calculator, filters and source data in place of this example. For each published page:
-
-1. Add its directory slug, task title and description to `common-pages/manifest.json` and its HTML to `common-pages/<slug>.html`. The builder accepts one lowercase slug per page.
-2. Reference shared assets through `{{ASSET_PREFIX}}` in that HTML, retain the root tool ID and reporting placeholders, and use relative links within the tool. The builder generates that page's canonical and social metadata. The primary landing page keeps its existing search title. The root page's `<!-- common-use-links -->` marker renders links to the configured pages.
-3. Test the working preset from its actual directory. Check its static result, editable inputs, canonical, assets and stats ID. A tool that generates its own pages can perform these same checks in its custom builder.
-4. Add a matching entry to the existing tool's hub record in `data/tools.json`, for example `"use_cases": [{"title": "Remove duplicate cities from a list", "path": "remove-duplicate-cities/"}]`. Push the working app, verify the public URL, then publish its catalogue and sitemap entry.
-
-The default build publishes only the main tool. Publishing an example requires explicitly copying or authoring its definitions. Keep personal inputs and transient combinations out of common-use URLs.
+4. Check desktop, narrow phone, keyboard navigation and print. Keep public assets relative, `{{VISIT_COUNTER}}` in the head and `{{ISSUE_LINK}}` in the footer. Run page generators before `finish_navigation(stage)` so the shared finder is available on each public page. Preserve any opt-out for isolated content. Exclude `dist/` and browser screenshots from commits.
+5. With Pages set to GitHub Actions, push the tested source to `main`. The check and publish workflow deploys only after the checks succeed. Verify the public root, all three question pages, the finder, local label reader, JSON download, and Depot Finder handoff. No custom domain belongs in this project.
+6. Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). In the hub update the record from `tool.json`, review unscheduled source coverage and sitemap routes, run `python3 scripts/sync_guides.py --with-manifests --tool whichbin` then `python3 scripts/sync_readme.py`. Audit the registry, watchdog and generated Worker. Verify the deployed receipt and live integration before closing the release.

@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from navigation import finish_navigation
+from pages import configured, dataset, presets
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,7 +94,7 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, datasets=dataset(tool, page, asset_prefix) if on_coolcode else ())
 
 
 def build(root=ROOT):
@@ -110,11 +111,14 @@ def build(root=ROOT):
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         common = read_common_pages(root)
-        links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
+        questions = presets(root)
+        source = page
+        page = configured(page, root)
+        links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common+questions)
         marker = "<!-- common-use-links -->"
-        if common and marker not in page:
+        if links and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
-        page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
+        page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if links else "")
         index.write_text(render_page(page, tool, "./"), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
@@ -128,6 +132,15 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        for entry in questions:
+            directory = stage / entry['slug']
+            directory.mkdir()
+            preset=dict(tool, title=entry['title'], description=entry['description'],
+                        url=tool['url']+entry['slug']+'/')
+            links=' · '.join(f'<a href="../{e["slug"]}/">{escape(e["title"])}</a>'
+                             for e in questions if e != entry)
+            body=configured(source,root,entry).replace(marker,'<nav aria-label="More questions">'+links+'</nav>')
+            (directory/'index.html').write_text(render_page(body,preset,'../'), encoding='utf-8')
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

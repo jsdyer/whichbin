@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "coffee-cup",
+    "preset": "cafe",
+    "title": "Where do coffee cups, lids and sleeves go in Toronto?",
+    "description": "Separate your paper coffee cup, lid, sleeve and napkin in Toronto. Compare the recycling rules for an ordinary cup with those for a compostable one.",
+    "answer": "Separate an ordinary paper drink cup from its dry cardboard sleeve and plastic lid. Empty, clean and dry the three pieces for recycling. A paper napkin used with food goes in the Green Bin. A cup marked compostable goes in the garbage."
+  },
+  {
+    "slug": "pizza-box",
+    "preset": "pizza",
+    "title": "Where does a greasy pizza box go in Toronto?",
+    "description": "See where a clean pizza box lid and a greasy base go in Toronto. Sort the box, leftover crusts, can, snack bag and napkin together.",
+    "answer": "Tear off a clean cardboard lid for the Blue Bin. Remove the little plastic table before putting the food-soiled base and any leftover crusts into the Green Bin. In the example, choose both sections to see them on different lines."
+  },
+  {
+    "slug": "batteries-and-electronics",
+    "preset": "drawer",
+    "title": "Where can I take batteries and electronics in Toronto?",
+    "description": "Separate household batteries from old electronics, check Toronto collection options and compare depots offering both services.",
+    "answer": "Keep household batteries and electronics out of home bins. Check the City’s separate preparation instructions for each item. The Toronto depot comparison lists sites offering both services. Confirm the hours for each service before leaving."
+  }
+]

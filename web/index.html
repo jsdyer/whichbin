@@ -1,40 +1,94 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <meta name="theme-color" content="#ffbc40">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Toronto waste sorting guide for recycling, organics and garbage · CoolCode</title>
+  <link rel="icon" type="image/svg+xml" href="{{ASSET_PREFIX}}mark.svg">
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+  <script type="module" src="{{ASSET_PREFIX}}app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<body data-tool-id="{{TOOL_ID}}" data-preset="{{PRESET}}">
+  <a class="skip" href="#main">Skip to sorting</a>
+  <header>
+    <div class="wrap">
+      <nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#catalogue">Sources &amp; coverage ↓</a></nav>
+      <div class="mast">
+        <div class="title">
+          <span class="area">Toronto &nbsp; / &nbsp; Household waste</span>
+          <h1><a href="{{ASSET_PREFIX}}" title="{{TITLE}}">Which Bin?</a></h1>
+          <p>What’s left on the table? Sort the lid, the cup and everything else in one go.</p>
+          {{COMMITMENTS}}
+        </div>
+        <div class="scene" aria-hidden="true"></div>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="answer" aria-labelledby="topic">
+      <h2 id="topic">{{QUESTION}}</h2>
+      <p>{{ANSWER}} <a href="#catalogue">See the rules</a></p>
     </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <div class="station" id="station" hidden>
+      <section class="bag" aria-labelledby="start">
+        <div class="row"><h2 id="start">What do you have?</h2><button class="plain" id="clear">Clear all</button></div>
+        <div class="samples" id="samples" aria-label="Example lists"></div>
+        <label for="items">One item per line or separated by commas</label>
+        <textarea id="items" rows="4" maxlength="5000" placeholder="Try a coffee cup, pizza box or batteries" autocomplete="off" spellcheck="false"></textarea>
+        <div class="submit"><button id="sort" class="go">Sort my list →</button><div id="lens"></div></div>
+        <p class="hint" id="privacy">Photos of printed words are read on this device. Check the text and material yourself. Photos and your list stay in this tab.</p>
+        <div class="lookup">
+          <label for="find">Find an item to add</label>
+          <input id="find" type="search" maxlength="140" placeholder="Search {{NAMES}} City names + everyday terms" autocomplete="off">
+          <div id="matches"></div>
+        </div>
+        <label for="home">Who collects your waste?</label>
+        <select id="home">
+          <option value="house">House · standard Toronto service</option>
+          <option value="apartment">Apartment · standard programs confirmed</option>
+          <option value="private">Private collection or unsure</option>
+        </select>
+        <p id="collection" class="hint"></p>
+      </section>
+      <section class="ticket" aria-labelledby="list-title" id="ticket">
+        <div class="row"><h2 id="list-title" tabindex="-1">Your sorting list</h2><span class="stamp">Toronto</span></div>
+        <div id="summary" role="status"></div>
+        <div id="choices"></div>
+        <div id="report"></div>
+        <p id="address" class="print"></p>
+        <div class="utilities"><button id="print">Print list</button><button id="copy">Copy list</button><span id="copied" role="status"></span></div>
+      </section>
+    </div>
+    <p id="status" role="status">Opening the local index…</p>
+    <noscript><p>Enable JavaScript for the interactive list. The disposal examples, City sources and provider links on this page work without it.</p></noscript>
+    <section class="more">
+      <div><span class="area">At the curb</span><h2>More sorting questions</h2><!-- common-use-links --></div>
+      <div class="depot"><span class="area">Beyond the bins</span><h2>One trip for two items?</h2>
+        <p>Check Toronto drop-off sites that list electronics and household hazardous waste. Hours differ by service. Confirm the item, vehicle rules and fees before visiting.</p>
+        <a href="https://coolcode.ca/depotfinder/?example=toronto-electronics#overlap">Open the Toronto trip in Depot Finder →</a>
+      </div>
+    </section>
+    <section id="catalogue" class="sources">
+      <h2>Which rules apply?</h2>
+      <p>For Toronto households using standard services. Since January 2026, <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/changes-to-recycling-program/">residential recycling has changed hands</a>. Check the program serving your building. This tool doesn’t show pickup dates.</p>
+      <ul>
+        <li><a href="https://www.circularmaterials.ca/resident-communities/toronto/">Circular Materials Toronto</a> lists accepted packaging, cup components and preparation steps.</li>
+        <li>The City explains <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/what-goes-in-my-green-bin/">organics</a>, <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/what-goes-in-my-garbage-bin/">garbage and compostable packaging</a>, <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/household-hazardous-waste/">hazardous waste</a> and <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/electronic-waste/">electronics</a>.</li>
+      </ul>
+      <details>
+        <summary>{{NAMES}} City names · {{MATCHES}} exact matches · checked {{CAPTURE}}</summary>
+        <p>The <a href="https://open.toronto.ca/dataset/waste-wizard-lookup-table/">open table</a> is dated November 27, 2023. We use its item names and IDs only. We look for one matching keyword group in the <a href="https://www.toronto.ca/data/swms/wastewizard/data.json">Waste Wizard feed</a> captured on {{CAPTURE}}, ignoring case and repeated spaces. The 2023 instructions are excluded.</p>
+        <p>For example, look up “paper coffee cups” under item A0870 in the <a href="{{ASSET_PREFIX}}catalogue.json" download>matched item list (JSON)</a>. The matched City group is recycling. Reviewed everyday terms and material choices take priority. Special instructions, uncertain matches and conflicting guidance stay flagged for confirmation.</p>
+        <p>Names adapted from the City of Toronto. Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>. Independent guide by CoolCode. The City and providers may change their advice.</p>
+      </details>
+      <p>Check the exact item in <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/waste-wizard/">Toronto’s Waste Wizard →</a></p>
+    </section>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer class="wrap"><a href="{{SOURCE_URL}}">Source code</a> · {{ISSUE_LINK}} · <a href="{{ASSET_PREFIX}}cc-lens/NOTICE.txt">Photo reader credits</a> · By Jeffrey Dyer</footer>
 </body>
 </html>

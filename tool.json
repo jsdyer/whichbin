@@ -1,16 +1,16 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "whichbin",
+  "title": "Which Bin?",
+  "description": "Sort a Toronto takeout order piece by piece, look up household items and print a list by bin or drop-off.",
+  "category": "places",
+  "tags": ["Toronto", "garbage", "Blue Bin", "recycling", "Green Bin", "compost", "organics", "Waste Wizard", "coffee cup", "pizza box", "takeout", "drop-off", "batteries"],
+  "icon": "package-open",
+  "url": "/whichbin/",
+  "source": "https://github.com/jsdyer/whichbin",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Toronto Waste Wizard item names matched to a dated city feed, with reviewed City and Circular Materials instructions."
   }
 }
