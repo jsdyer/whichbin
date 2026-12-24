@@ -42,3 +42,10 @@
 
 a.study-jump{display:inline-block;padding:.55rem 1rem;margin:.4rem 0;border-radius:.6rem;font-weight:750;color:#14283a;background:#ffe186;text-decoration:underline;text-underline-offset:3px;line-height:1.35;max-width:100%}
 a.study-jump:hover{background:#ffcb5c;color:#14283a}
+
+@media(max-width:600px){
+  header nav{gap:.25rem}
+  header a.study-jump{margin:0;padding:.28rem .36rem}
+  .answer{margin:12px 0}
+  .samples{gap:6px}
+}
