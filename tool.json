@@ -1,9 +1,27 @@
 {
   "id": "whichbin",
   "title": "Which Bin?",
-  "description": "Sort a Toronto takeout order piece by piece, look up household items and print a list by bin or drop-off.",
+  "description": "Sort a Toronto takeout order or print your household list. Try a separate Calgary game with real black cart samples.",
   "category": "places",
-  "tags": ["Toronto", "garbage", "Blue Bin", "recycling", "Green Bin", "compost", "organics", "Waste Wizard", "coffee cup", "pizza box", "takeout", "drop-off", "batteries"],
+  "tags": [
+    "Toronto",
+    "garbage",
+    "Blue Bin",
+    "recycling",
+    "Green Bin",
+    "compost",
+    "organics",
+    "Waste Wizard",
+    "coffee cup",
+    "pizza box",
+    "takeout",
+    "drop-off",
+    "batteries",
+    "Calgary",
+    "black cart",
+    "food waste",
+    "garbage audit"
+  ],
   "icon": "package-open",
   "url": "/whichbin/",
   "source": "https://github.com/jsdyer/whichbin",
@@ -11,6 +29,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Toronto Waste Wizard item names matched to a dated city feed, with reviewed City and Circular Materials instructions."
+    "detail": "Toronto Waste Wizard, City and Circular Materials instructions, plus Calgary’s 2025 black cart composition study."
   }
 }

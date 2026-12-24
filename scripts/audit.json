@@ -1,0 +1,11 @@
+{
+  "captured": "2026-12-24",
+  "source": "https://data.calgary.ca/d/srfq-uy2x",
+  "file": "https://data.calgary.ca/api/v3/views/srfq-uy2x/export.csv",
+  "sha256": "10f151382c6becdc0fc03e7003315bf9091c0d9cedc657fd88a483fde67c1f82",
+  "expected": 75,
+  "defaults": {
+    "kg": 10,
+    "starter": "Compostable Plastics"
+  }
+}

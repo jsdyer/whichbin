@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Try Pizza night and choose Clean lid + greasy base to see one box split between recycling and organics. If you use a private collector or are unsure, switch the collection setting to flag the items to confirm with your building.
+Try the separate Calgary challenge. Applying the 2025 sample mix to a 10 kg bag gives 2.84 kg of food. Sort a material using Calgary’s recorded destinations.
 <!-- /coolcode:guide -->
 
 ## Coverage and interpretation
@@ -56,3 +57,17 @@ Read a label accepts JPEG, PNG or WebP up to 24 MB. Selecting Read selected text
 4. Check desktop, narrow phone, keyboard navigation and print. Keep public assets relative, `{{VISIT_COUNTER}}` in the head and `{{ISSUE_LINK}}` in the footer. Run page generators before `finish_navigation(stage)` so the shared finder is available on each public page. Preserve any opt-out for isolated content. Exclude `dist/` and browser screenshots from commits.
 5. With Pages set to GitHub Actions, push the tested source to `main`. The check and publish workflow deploys only after the checks succeed. Verify the public root, all three question pages, the finder, local label reader, JSON download, and Depot Finder handoff. No custom domain belongs in this project.
 6. Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). In the hub update the record from `tool.json`, review unscheduled source coverage and sitemap routes, run `python3 scripts/sync_guides.py --with-manifests --tool whichbin` then `python3 scripts/sync_readme.py`. Audit the registry, watchdog and generated Worker. Verify the deployed receipt and live integration before closing the release.
+
+## [Calgary · Residential black cart study · 2025](https://coolcode.ca/whichbin/#audit)
+
+Contains information licensed under the [Open Government Licence – City of Calgary](https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa).
+
+The City of Calgary pooled 80 samples in 20 communities across four seasons in 2025. The game retains all 75 material subcategories. Weight percentages total 99.97% due to rounding. The model multiplies the chosen bag weight by each published fraction without rescaling. The two Food Waste rows sum to 28.39% (21.64% avoidable and 6.75% unavoidable). A simulated 10 kg bag therefore has 2.839 kg of food, shown as 2.84 kg. Your bag can differ.
+
+Score one first choice per material, using Proper Disposal Location, even when Recoverable differs. Other means outside the three carts. The classifications describe the study and do not replace [current Calgary guidance](https://www.calgary.ca/waste/what-goes-where/default.html). The game does not modify Toronto sorting or printouts. Check for a newer waste study before replacing the capture. Confirm category definitions and destination changes first.
+
+Original [publisher record](https://data.calgary.ca/d/srfq-uy2x) and [download](https://data.calgary.ca/api/v3/views/srfq-uy2x/export.csv). This is a separate, reviewed edition, with no change to the primary tool's refresh cadence. Selections stay in this tab unless you share the generated link.
+
+### Expand or customize the audit view
+
+Run `python3 scripts/audit.py` or pass a saved download as the first argument. For a new edition, review the fields, coverage, publication terms, and methodology. Pin a newly reviewed SHA-256, captured date and expected row count in `scripts/audit.json` and adjust its defaults if desired. Rerun the importer and keep prior files. Update the dated URL in `web/audit.mjs`, the linked HTML and guide, then check the anchors in `tests/test_audit.py`. Use the normal test, build, browser and main-branch Pages steps before resyncing the CoolCode guide and manifest.

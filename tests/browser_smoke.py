@@ -43,6 +43,16 @@ def check_reader(page):
 
 def check(page, base, shots):
     page.goto(base)
+    page.click('#audit-reveal')
+    expect(page.locator('#audit-answer')).to_contain_text('2.84 kg')
+    page.locator('#audit-tag').drag_to(page.locator('#audit-carts [data-cart=Black]'))
+    expect(page.locator('#audit-score')).to_contain_text('1 correct')
+    page.click('#audit-next')
+    page.locator('#audit-carts [data-cart=Green]').press('Enter')
+    expect(page.locator('#audit-score')).to_contain_text('2 of 75')
+    page.select_option('#audit-material','23')
+    page.click('#audit-reveal')
+    page.evaluate("window.scrollTo(0, 0)")
     expect(page.locator('#summary')).to_have_text('5 pieces listed')
     expect(page.locator('.blue li')).to_have_count(3)
     expect(page.locator('.green li')).to_have_count(2)

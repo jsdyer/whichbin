@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
   <script type="module" src="{{ASSET_PREFIX}}app.mjs"></script>
   {{VISIT_COUNTER}}
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}audit.css">
+  <script type="module" src="{{ASSET_PREFIX}}audit.mjs"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}" data-preset="{{PRESET}}">
   <a class="skip" href="#main">Skip to sorting</a>
@@ -24,6 +26,7 @@
           <h1><a href="{{ASSET_PREFIX}}" title="{{TITLE}}">Which Bin?</a></h1>
           <p>What’s left on the table? Sort the lid, the cup and everything else in one go.</p>
           {{COMMITMENTS}}
+          <a class="study-jump" href="#audit">Play Calgary’s black cart game ↓</a>
         </div>
         <div class="scene" aria-hidden="true"></div>
       </div>
@@ -73,8 +76,53 @@
         <a href="https://coolcode.ca/depotfinder/?example=toronto-electronics#overlap">Open the Toronto trip in Depot Finder →</a>
       </div>
     </section>
+    <section id="audit" aria-labelledby="audit-title">
+  <span class="study-byline">Calgary · Residential black cart study · 2025</span>
+  <h2 id="audit-title">How much of a garbage bag was food?</h2>
+  <p>This game uses Calgary’s black cart audit. Your Toronto list stays separate. Set a bag weight and guess how much was food, including scraps such as peels.</p>
+  <div class="pack-grid">
+    <svg class="pack-bag" viewBox="0 0 240 250" aria-hidden="true">
+      <ellipse fill="#e1a643" cx="120" cy="235" rx="108" ry="12"/>
+      <path d="M104 38L79 12L113 17L134 5L164 13L137 37Q224 66 225 182Q234 238 189 233H43Q2 228 16 176Q15 74 104 38" fill="#253448" stroke="#102038" stroke-width="6"/>
+      <path d="M99 39L142 37M100 43L140 42" stroke="#ffc149" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 59Q45 72 36 131M151 57Q193 75 193 111" fill="none" stroke="#50627b" stroke-width="10" stroke-linecap="round"/>
+      <rect x="51" y="82" width="138" height="130" rx="13" fill="#fff5d7"/>
+      <rect id="audit-level" x="60" y="171" width="120" height="31" fill="#69b992"/>
+      <path d="M60 90H72M60 118H72M60 146H72M60 174H72M60 202H72" stroke="#253448" stroke-width="3"/>
+      <text x="126" y="141" text-anchor="middle" id="audit-dial" font-weight="800" fill="#13243a" font-size="24">?</text>
+      <text x="126" y="162" text-anchor="middle" font-weight="700" fill="#13243a" font-size="14">food by weight</text>
+    </svg>
+    <div><label>Bag weight · <output id="audit-mass"></output><input type="range" id="audit-weight" min="1" max="30" step=".5"></label>
+    <label>Your food guess · <output id="audit-guess"></output><input type="range" id="audit-food" min="0" max="100" step="1" value="15"></label>
+    <button id="audit-reveal">Open the bag</button>
+    <p id="audit-answer" role="status"></p></div>
+  </div>
+  <div id="audit-open" hidden>
+    <div id="audit-split"></div>
+    <p>Bag weight × published share gives the weight shown. Calgary pooled 80 samples across 20 communities and four seasons. Your own bag may differ.</p>
+    <h3>Sort the study</h3>
+    <p>Which destination did Calgary list? Drag the tag or tap a destination. “Other” means outside these three carts.</p>
+    <div class="pack-play">
+      <label>Pick a material<select id="audit-material"></select></label>
+      <div id="audit-tag" draggable="true"></div>
+      <div id="audit-carts"></div>
+      <p role="status" id="audit-check"></p>
+      <button id="audit-next">Next material →</button> <span id="audit-score"></span>
+    </div>
+    <details><summary>See every material by weight</summary>
+      <label>Show destination<select id="audit-filter"><option value="">All destinations</option></select></label>
+      <p id="audit-total"></p><div id="audit-table"></div>
+    </details>
+  </div>
+  <p>Historical study categories apply to Calgary. For an item today, check <a href="https://www.calgary.ca/waste/what-goes-where/default.html">Calgary’s What Goes Where</a>.</p>
+  <p><a href="https://data.calgary.ca/api/v3/views/srfq-uy2x/export.csv">Study CSV</a> · Read Weight % and Proper Disposal Location. Rows count the header as 1. Rounded shares total 99.97%.</p>
+  <p>Contains information licensed under the <a href="https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa">Open Government Licence – City of Calgary</a>.</p>
+  <p id="audit-error" role="alert" hidden></p>
+  <div class="study-foot"><a id="audit-link" href="#audit">Link to this view</a> · <a href="https://data.calgary.ca/d/srfq-uy2x">City of Calgary source</a> · <a href="{{ASSET_PREFIX}}audit-2026-12-24.json">Local data (JSON)</a> · Captured 24 Dec 2026</div>
+  <noscript><p>Enable JavaScript to play. Try the separate Calgary challenge. Applying the 2025 sample mix to a 10 kg bag gives 2.84 kg of food. Sort a material using Calgary’s recorded destinations.</p></noscript>
+</section>
     <section id="catalogue" class="sources">
-      <h2>Which rules apply?</h2>
+      <h2>Which Toronto rules apply?</h2>
       <p>For Toronto households using standard services. Since January 2026, <a href="https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/changes-to-recycling-program/">residential recycling has changed hands</a>. Check the program serving your building. This tool doesn’t show pickup dates.</p>
       <ul>
         <li><a href="https://www.circularmaterials.ca/resident-communities/toronto/">Circular Materials Toronto</a> lists accepted packaging, cup components and preparation steps.</li>
